@@ -18,6 +18,7 @@ public class TkR {
         public static int system_bar_recents_width;
     }
     public static class drawable {
+        public static int sysbar_notification_panel_bg_honeycomb;
         public static int ic_notification_dnd;
         public static int ic_notification_open;
         public static int ic_sysbar_airplane;
@@ -132,6 +133,7 @@ public class TkR {
         dimen.system_bar_recents_thumbnail_width = add(res, res2, R.dimen.system_bar_recents_thumbnail_width);
         dimen.system_bar_recents_width = add(res, res2, R.dimen.system_bar_recents_width);
 
+        drawable.sysbar_notification_panel_bg_honeycomb = add(res, res2, R.drawable.sysbar_notification_panel_bg_honeycomb);
         drawable.ic_notification_dnd = add(res, res2, R.drawable.ic_notification_dnd);
         drawable.ic_notification_open = add(res, res2, R.drawable.ic_notification_open);
         drawable.ic_sysbar_airplane = add(res, res2, R.drawable.ic_sysbar_airplane);

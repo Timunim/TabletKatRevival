@@ -16,6 +16,16 @@
             android:defaultValue="jb" />
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="Notification Panel">
+        <ListPreference
+            android:key="panel_background_style"
+            android:title="Panel background"
+            android:summary="Honeycomb clears the area behind the header. Restart SystemUI to apply."
+            android:entries="@array/panel_background_entries"
+            android:entryValues="@array/panel_background_values"
+            android:defaultValue="original" />
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="Status Bar">
         <SwitchPreference
             android:key="holo_tint"

@@ -1,5 +1,13 @@
 <PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android">
 
+    <PreferenceCategory android:title="Navigation Bar Appearance">
+        <SwitchPreference
+            android:key="navbar_white_tint"
+            android:title="White navigation icons"
+            android:summary="Turn off to use the original colors of the navigation icons."
+            android:defaultValue="true" />
+    </PreferenceCategory>
+
     <PreferenceCategory android:title="Navigation Bar Extra Buttons">
         <SwitchPreference
             android:key="navbutton_volume"

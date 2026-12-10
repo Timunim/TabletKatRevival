@@ -986,7 +986,7 @@ public class TabletStatusBarMod extends BaseStatusBarMod implements
                 if (key.equals(TkPrefs.KEY_BATTERY_PERCENT)){
                     percent.setVisibility(value ? View.VISIBLE : View.GONE);
                 }
-                if (key.equals(TkPrefs.KEY_HOLO_TINT)) {
+                if (key.equals(TkPrefs.KEY_HOLO_TINT) || key.equals(TkPrefs.KEY_NAVBAR_WHITE_TINT)) {
                     delayedUpdate();
                 }
                 if (key.startsWith("navbutton_")) {
@@ -1029,8 +1029,9 @@ public class TabletStatusBarMod extends BaseStatusBarMod implements
 
         // Clock gets the Holo blue if enabled
         int clockTint = isHolo ? 0xFF33b5e5 : 0xFFFFFFFF;
-        // Navigation buttons should stay white/grey even in ICS as requested
-        int navTint = 0xFFFFFFFF;
+        android.graphics.ColorFilter navTint = TkPrefs.getBool(TkPrefs.KEY_NAVBAR_WHITE_TINT, true)
+                ? new android.graphics.PorterDuffColorFilter(0xFFFFFFFF, android.graphics.PorterDuff.Mode.SRC_ATOP)
+                : null;
 
         // Apply holographic tint if enabled
         if (isHoloTint) {
@@ -1051,7 +1052,7 @@ public class TabletStatusBarMod extends BaseStatusBarMod implements
             for (int i = 0; i < navButtons.getChildCount(); i++) {
                 View child = navButtons.getChildAt(i);
                 if (child instanceof ImageView) {
-                    ((ImageView) child).setColorFilter(navTint, android.graphics.PorterDuff.Mode.SRC_ATOP);
+                    ((ImageView) child).setColorFilter(navTint);
                 }
             }
         }
@@ -1063,7 +1064,7 @@ public class TabletStatusBarMod extends BaseStatusBarMod implements
             for (int i = 0; i < vg.getChildCount(); i++) {
                 View child = vg.getChildAt(i);
                 if (child instanceof ImageView) {
-                    ((ImageView) child).setColorFilter(navTint, android.graphics.PorterDuff.Mode.SRC_ATOP);
+                    ((ImageView) child).setColorFilter(navTint);
                 }
             }
         }

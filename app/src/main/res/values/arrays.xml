@@ -1,5 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string-array name="panel_background_entries">
+        <item>Original</item>
+        <item>Honeycomb</item>
+    </string-array>
+    <string-array name="panel_background_values">
+        <item>original</item>
+        <item>honeycomb</item>
+    </string-array>
+
     <string-array name="theme_entries">
         <item>Holo (ICS / Jelly Bean style)</item>
         <item>KitKat (Stock style)</item>

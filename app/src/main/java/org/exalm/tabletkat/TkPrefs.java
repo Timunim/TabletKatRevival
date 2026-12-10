@@ -27,6 +27,7 @@ public final class TkPrefs {
     public static final String KEY_BATTERY_PERCENT      = "battery_percentage";
     public static final String KEY_BATTERY_STYLE        = "battery_style";        // "bar"|"circle"|"text"
     // Navigation bar extras
+    public static final String KEY_NAVBAR_WHITE_TINT = "navbar_white_tint";
     public static final String KEY_NAVBAR_VOLUME        = "navbutton_volume";
     public static final String KEY_NAVBAR_SCREENSHOT    = "navbutton_screenshot";
     public static final String KEY_NAVBAR_POWER         = "navbutton_power";
@@ -77,6 +78,10 @@ public final class TkPrefs {
     }
 
     // ── Accessors ─────────────────────────────────────────────────────────────
+
+    public static boolean usesHoneycombPanelBackground() {
+        return "honeycomb".equals(getString("panel_background_style", "original"));
+    }
 
     public static String getThemeStyle() {
         String theme = getString(KEY_THEME_STYLE, THEME_HOLO);

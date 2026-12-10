@@ -42,6 +42,7 @@ import android.widget.ScrollView;
 
 import org.exalm.tabletkat.SystemR;
 import org.exalm.tabletkat.TabletKatModule;
+import org.exalm.tabletkat.TkPrefs;
 import org.exalm.tabletkat.TkR;
 import org.exalm.tabletkat.ViewHelper;
 
@@ -107,6 +108,14 @@ public class NotificationPanel extends RelativeLayout implements StatusBarPanel,
 
         mNotificationScroller = (ScrollView) findViewById(TkR.id.notification_scroller);
         mContentFrame = (ViewGroup)findViewById(TkR.id.content_frame);
+        if (TkPrefs.usesHoneycombPanelBackground()) {
+            final int left = mContentFrame.getPaddingLeft();
+            final int top = mContentFrame.getPaddingTop();
+            final int right = mContentFrame.getPaddingRight();
+            final int bottom = mContentFrame.getPaddingBottom();
+            mContentFrame.setBackgroundResource(TkR.drawable.sysbar_notification_panel_bg_honeycomb);
+            mContentFrame.setPadding(left, top, right, bottom);
+        }
         mContentFrameMissingTranslation = 0; // not needed with current assets
 
         // the "X" that appears in place of the clock when the panel is showing notifications
