@@ -6,18 +6,15 @@ import android.view.ViewGroup;
 import android.widget.ImageView;
 
 import org.exalm.tabletkat.TkPrefs;
+import org.exalm.tabletkat.TkR;
 
 import de.robv.android.xposed.XC_MethodHook;
 import de.robv.android.xposed.XposedHelpers;
 
-/**
- * SignalClusterMod
- * ================
- * Tints the stock SignalClusterView icons to match Holo Blue.
- * No layout or icon replacements.
- */
+/** Applies the selected style after SystemUI updates the signal cluster. */
 public class SignalClusterMod {
     private static final String TAG = "TabletKat/SignalCluster";
+    private static final String HONEYCOMB_WIFI_APPLIED = "tabletkatHoneycombWifiApplied";
 
     private static java.util.Set<View> sClusters = java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
 
@@ -60,8 +57,35 @@ public class SignalClusterMod {
             if (cluster instanceof ViewGroup) {
                 tintRecursive((ViewGroup) cluster, tint);
             }
+            applyWifiIcon(cluster, TkPrefs.isHoneycombTheme() && TkPrefs.isTabletUiEnabled());
         } catch (Throwable t) {
             // Never let this hook crash SystemUI
+        }
+    }
+
+    private static void applyWifiIcon(View cluster, boolean honeycomb) {
+        boolean wasReplaced = XposedHelpers.getAdditionalInstanceField(
+                cluster, HONEYCOMB_WIFI_APPLIED) != null;
+        if (!honeycomb && !wasReplaced) return;
+
+        ImageView wifi = (ImageView) XposedHelpers.getObjectField(cluster, "mWifi");
+        int originalId = XposedHelpers.getIntField(cluster, "mWifiStrengthId");
+        if (wifi == null || originalId == 0) return;
+
+        if (honeycomb) {
+            wifi.clearColorFilter();
+            String name = cluster.getResources().getResourceEntryName(originalId);
+            Integer replacement = TkR.drawable.honeycombWifiIcons.get(name);
+            if (replacement != null) {
+                wifi.setImageResource(replacement);
+                XposedHelpers.setAdditionalInstanceField(cluster, HONEYCOMB_WIFI_APPLIED, true);
+                return;
+            }
+        }
+
+        if (wasReplaced) {
+            wifi.setImageResource(originalId);
+            XposedHelpers.removeAdditionalInstanceField(cluster, HONEYCOMB_WIFI_APPLIED);
         }
     }
 

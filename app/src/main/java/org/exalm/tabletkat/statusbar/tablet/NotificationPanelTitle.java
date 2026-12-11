@@ -29,6 +29,7 @@ import android.widget.TextView;
 
 import org.exalm.tabletkat.SystemR;
 import org.exalm.tabletkat.TabletKatModule;
+import org.exalm.tabletkat.TkPrefs;
 import org.exalm.tabletkat.TkR;
 import org.exalm.tabletkat.ViewHelper;
 import org.exalm.tabletkat.statusbar.policy.BatteryPercentView;
@@ -61,7 +62,9 @@ public class NotificationPanelTitle extends RelativeLayout implements View.OnCli
         buttons.add(mSettingsButton = findViewById(SystemR.id.settings_button));
         buttons.add(findViewById(SystemR.id.notification_button));
 
-        setBackgroundResource(SystemR.drawable.system_bar_notification_header_bg);
+        setBackgroundResource(TkPrefs.usesHoneycombPanelBackground()
+                ? TkR.drawable.honeycomb_kitkat_panel_header
+                : SystemR.drawable.system_bar_notification_header_bg);
 
         TextView clock = (TextView) XposedHelpers.newInstance(TabletKatModule.mClockClass, getContext(), null);
         clock.setSingleLine();

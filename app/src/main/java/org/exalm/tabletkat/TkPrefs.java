@@ -45,6 +45,7 @@ public final class TkPrefs {
     // Theme style constants
     public static final String THEME_HOLO   = "holo";
     public static final String THEME_KITKAT = "kitkat";
+    public static final String THEME_HONEYCOMB = "honeycomb";
 
     public static final String ACTION_PREFERENCE_CHANGED = "org.exalm.tabletkat.PREFERENCE_CHANGED";
 
@@ -92,6 +93,7 @@ public final class TkPrefs {
 
     public static boolean isHoloTheme()   { return THEME_HOLO.equals(getThemeStyle()); }
     public static boolean isKitKatTheme() { return THEME_KITKAT.equals(getThemeStyle()); }
+    public static boolean isHoneycombTheme() { return THEME_HONEYCOMB.equals(getThemeStyle()); }
 
     public static boolean isHoloTintEnabled()       { return getBool(KEY_HOLO_TINT, true); }
     public static boolean isIcsClockFontEnabled()   { return getBool(KEY_CLOCK_FONT, true); }

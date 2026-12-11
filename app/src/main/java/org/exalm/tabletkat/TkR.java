@@ -18,7 +18,10 @@ public class TkR {
         public static int system_bar_recents_width;
     }
     public static class drawable {
+        public static final java.util.Map<String, Integer> honeycombWifiIcons =
+                new java.util.HashMap<>();
         public static int sysbar_notification_panel_bg_honeycomb;
+        public static int honeycomb_kitkat_panel_header;
         public static int ic_notification_dnd;
         public static int ic_notification_open;
         public static int ic_sysbar_airplane;
@@ -30,6 +33,7 @@ public class TkR {
         public static int ic_sysbar_quicksettings;
         public static int ic_sysbar_rotate;
         public static int ic_sysbar_wifi;
+        public static int ic_sysbar_wifi_honeycomb;
         public static int ic_sysbar_volume_up;
         public static int ic_sysbar_volume_down;
         public static int ic_sysbar_screenshot;
@@ -133,6 +137,7 @@ public class TkR {
         dimen.system_bar_recents_thumbnail_width = add(res, res2, R.dimen.system_bar_recents_thumbnail_width);
         dimen.system_bar_recents_width = add(res, res2, R.dimen.system_bar_recents_width);
 
+        drawable.honeycomb_kitkat_panel_header = add(res, res2, R.drawable.honeycomb_kitkat_panel_header);
         drawable.sysbar_notification_panel_bg_honeycomb = add(res, res2, R.drawable.sysbar_notification_panel_bg_honeycomb);
         drawable.ic_notification_dnd = add(res, res2, R.drawable.ic_notification_dnd);
         drawable.ic_notification_open = add(res, res2, R.drawable.ic_notification_open);
@@ -145,6 +150,20 @@ public class TkR {
         drawable.ic_sysbar_quicksettings = add(res, res2, R.drawable.ic_sysbar_quicksettings);
         drawable.ic_sysbar_rotate = add(res, res2, R.drawable.ic_sysbar_rotate);
         drawable.ic_sysbar_wifi = add(res, res2, R.drawable.ic_sysbar_wifi);
+        drawable.ic_sysbar_wifi_honeycomb = add(res, res2, R.drawable.ic_sysbar_wifi_honeycomb);
+        for (int icon : new int[] {
+                R.drawable.stat_sys_wifi_signal_0,
+                R.drawable.stat_sys_wifi_signal_1,
+                R.drawable.stat_sys_wifi_signal_1_fully,
+                R.drawable.stat_sys_wifi_signal_2,
+                R.drawable.stat_sys_wifi_signal_2_fully,
+                R.drawable.stat_sys_wifi_signal_3,
+                R.drawable.stat_sys_wifi_signal_3_fully,
+                R.drawable.stat_sys_wifi_signal_4,
+                R.drawable.stat_sys_wifi_signal_4_fully,
+        }) {
+            drawable.honeycombWifiIcons.put(res2.getResourceEntryName(icon), add(res, res2, icon));
+        }
         drawable.ic_sysbar_volume_up = add(res, res2, R.drawable.ic_sysbar_volume_up);
         drawable.ic_sysbar_volume_down = add(res, res2, R.drawable.ic_sysbar_volume_down);
         drawable.ic_sysbar_screenshot = add(res, res2, R.drawable.ic_sysbar_screenshot);

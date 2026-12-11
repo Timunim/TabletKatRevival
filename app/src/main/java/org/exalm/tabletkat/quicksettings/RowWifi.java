@@ -4,6 +4,7 @@ import android.content.Context;
 import android.provider.Settings;
 
 import org.exalm.tabletkat.SystemR;
+import org.exalm.tabletkat.TkPrefs;
 import org.exalm.tabletkat.TkR;
 
 public class RowWifi extends Row {
@@ -18,7 +19,8 @@ public class RowWifi extends Row {
 
     @Override
     protected int getIcon() {
-        return TkR.drawable.ic_sysbar_wifi;
+        return TkPrefs.isHoneycombTheme()
+                ? TkR.drawable.ic_sysbar_wifi_honeycomb : TkR.drawable.ic_sysbar_wifi;
     }
 
     @Override

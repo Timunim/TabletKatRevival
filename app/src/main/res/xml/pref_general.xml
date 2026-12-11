@@ -10,7 +10,7 @@
         <ListPreference
             android:key="theme_style"
             android:title="UI Theme"
-            android:summary="Choose between ICS, Jelly Bean or KitKat appearance"
+            android:summary="Choose between Holo, KitKat or Honeycomb appearance"
             android:entries="@array/theme_entries"
             android:entryValues="@array/theme_values"
             android:defaultValue="jb" />

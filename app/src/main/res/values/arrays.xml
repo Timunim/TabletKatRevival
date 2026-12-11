@@ -12,10 +12,12 @@
     <string-array name="theme_entries">
         <item>Holo (ICS / Jelly Bean style)</item>
         <item>KitKat (Stock style)</item>
+        <item>Honeycomb</item>
     </string-array>
     <string-array name="theme_values">
         <item>holo</item>
         <item>kitkat</item>
+        <item>honeycomb</item>
     </string-array>
 
     <string-array name="battery_style_entries">
